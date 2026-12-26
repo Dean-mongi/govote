@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\Election;
 use App\Models\School;
 use App\Models\VoterCode;
+use App\Services\AuditService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
