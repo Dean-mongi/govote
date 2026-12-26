@@ -89,6 +89,28 @@ php artisan serve
 
 Open http://127.0.0.1:8000
 
+## Deploying to Vercel
+
+This project uses the container deployment defined by `Dockerfile`, `Caddyfile`,
+and `vercel.json`. Set these variables in the Vercel project for Production and
+Preview before deploying:
+
+- `APP_KEY`: generate with `php artisan key:generate --show`; use a different
+  stable key for each Vercel environment.
+- `APP_URL`: the public URL for that environment.
+- `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`,
+  and `DB_PASSWORD`: credentials for a remotely reachable MySQL database.
+- `SESSION_DRIVER=database`.
+
+After configuring the database variables, run `php artisan migrate --force`
+against that database once before using the deployment. Do not use the local
+SQLite file in a Vercel container; container files are temporary and are not
+shared between instances. Vercel does not receive the local `.env` file.
+
+Candidate photos currently use Laravel's local `public` disk. They can be lost
+when a container is replaced, so configure persistent shared object storage
+before relying on photo uploads in production.
+
 ### Demo accounts (created by `DemoSeeder`)
 
 | Role | Email | Password |
